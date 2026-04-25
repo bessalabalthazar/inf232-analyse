@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block title %}Modifier{% endblock %}
+{% block content %}
+
+<div style="margin-bottom:1.5rem;">
+  <h1 style="font-family:'Space Mono',monospace;font-size:1.4rem;">Modifier l'étudiant #{{ e.id }}</h1>
+</div>
+
+<div class="card">
+  <h2>Formulaire de modification</h2>
+  <form action="/modifier/{{ e.id }}" method="POST">
+    <div class="form-grid">
+      <div>
+        <label>Nom (optionnel)</label>
+        <input type="text" name="nom" value="{{ e.nom or '' }}" placeholder="ex. Jean Dupont">
+      </div>
+      <div>
+        <label>Âge *</label>
+        <input type="number" name="age" min="15" max="60" required value="{{ e.age }}">
+      </div>
+      <div>
+        <label>Sexe *</label>
+        <select name="sexe" required>
+          <option value="M" {% if e.sexe == 'M' %}selected{% endif %}>Masculin</option>
+          <option value="F" {% if e.sexe == 'F' %}selected{% endif %}>Féminin</option>
+        </select>
+      </div>
+      <div>
+        <label>Heures d'étude / semaine *</label>
+        <input type="number" name="heures_etude" step="0.5" min="0" max="100" required value="{{ e.heures_etude }}">
+      </div>
+      <div>
+        <label>Moyenne (sur 20) *</label>
+        <input type="number" name="moyenne" step="0.1" min="0" max="20" required value="{{ e.moyenne }}">
+      </div>
+      <div>
+        <label>Dépenses mensuelles (FCFA) *</label>
+        <input type="number" name="depenses" min="0" required value="{{ e.depenses }}">
+      </div>
+    </div>
+    <div style="margin-top:1.4rem;display:flex;gap:1rem;">
+      <button type="submit" class="btn btn-primary">Enregistrer les modifications</button>
+      <a href="/donnees" class="btn btn-sm" style="background:var(--surface);border:1px solid var(--border);color:var(--text);">Annuler</a>
+    </div>
+  </form>
+</div>
+
+{% endblock %}

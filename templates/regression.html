@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+{% block title %}Régression{% endblock %}
+{% block content %}
+
+<h1 style="font-family:'Space Mono',monospace;font-size:1.4rem;margin-bottom:1.5rem;">
+  Régression linéaire
+</h1>
+
+{% if erreur %}
+  <div class="alert">{{ erreur }}</div>
+{% else %}
+
+<!-- Régression simple -->
+<div class="card">
+  <h2>Régression simple — Heures d'étude → Moyenne</h2>
+
+  <div class="stats-grid" style="margin-bottom:1.2rem;">
+    <div class="stat-box">
+      <div class="val">{{ a }}</div>
+      <div class="lbl">Coefficient a</div>
+    </div>
+    <div class="stat-box">
+      <div class="val">{{ b }}</div>
+      <div class="lbl">Intercept b</div>
+    </div>
+    <div class="stat-box">
+      <div class="val">{{ r2 }}</div>
+      <div class="lbl">R² (qualité)</div>
+    </div>
+    <div class="stat-box">
+      <div class="val">{{ mse }}</div>
+      <div class="lbl">MSE (erreur)</div>
+    </div>
+  </div>
+
+  <div style="background:var(--bg);border:1px solid var(--border);border-radius:8px;
+              padding:.9rem 1.2rem;font-family:'Space Mono',monospace;font-size:.9rem;
+              color:var(--accent2);margin-bottom:1rem;">
+    y = {{ a }} × x + {{ b }}
+  </div>
+
+  <div class="graph-box">
+    <p>regression_simple.png</p>
+    <img src="data:image/png;base64,{{ reg_b64 }}" alt="Régression">
+  </div>
+</div>
+
+<!-- Régression multiple -->
+<div class="card">
+  <h2>Régression multiple — Heures + Âge + Dépenses → Moyenne</h2>
+
+  <div class="stats-grid" style="margin-bottom:1.2rem;">
+    <div class="stat-box">
+      <div class="val">{{ r2m }}</div>
+      <div class="lbl">R² multiple</div>
+    </div>
+    {% for k, v in coefs.items() %}
+    <div class="stat-box">
+      <div class="val">{{ v }}</div>
+      <div class="lbl">{{ k }}</div>
+    </div>
+    {% endfor %}
+  </div>
+
+  <div style="background:var(--bg);border:1px solid var(--border);border-radius:8px;
+              padding:.9rem 1.2rem;font-family:'Space Mono',monospace;font-size:.85rem;color:var(--accent2);">
+    β = (X<sup>T</sup>X)<sup>-1</sup> X<sup>T</sup>y &nbsp; — &nbsp; calculé via Scikit-learn
+  </div>
+</div>
+
+{% endif %}
+{% endblock %}

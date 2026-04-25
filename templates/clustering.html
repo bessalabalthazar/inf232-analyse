@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+{% block title %}Clustering{% endblock %}
+{% block content %}
+
+<h1 style="font-family:'Space Mono',monospace;font-size:1.4rem;margin-bottom:1.5rem;">
+  Classification non supervisée — K-Means
+</h1>
+
+{% if erreur %}
+  <div class="alert">{{ erreur }}</div>
+{% else %}
+
+<div class="card">
+  <h2>Résultats K-Means (k = {{ k }})</h2>
+
+  <h3>Centres des clusters</h3>
+  <div class="table-wrap" style="margin-bottom:1.2rem;">
+    <table>
+      <thead>
+        <tr>
+          <th>Cluster</th><th>Heures étude</th><th>Moyenne</th><th>Dépenses (FCFA)</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for c in centres %}
+        <tr>
+          <td>
+            <span class="badge {% if loop.index0 == 0 %}badge-indigo{% elif loop.index0 == 1 %}badge-amber{% else %}badge-green{% endif %}">
+              Cluster {{ loop.index0 }}
+            </span>
+          </td>
+          <td>{{ c.heures_etude }}</td>
+          <td>{{ c.moyenne }}</td>
+          <td>{{ "{:,.0f}".format(c.depenses) }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<div class="graphs-grid">
+  <div class="graph-box">
+    <p>elbow_method.png</p>
+    <img src="data:image/png;base64,{{ elbow_b64 }}" alt="Elbow">
+  </div>
+  <div class="graph-box">
+    <p>clusters_kmeans.png</p>
+    <img src="data:image/png;base64,{{ clust_b64 }}" alt="Clusters">
+  </div>
+</div>
+
+<div class="card" style="margin-top:1.5rem;">
+  <h2>Comment ça marche</h2>
+  <p style="color:var(--muted);font-size:.9rem;line-height:1.7;">
+    <b style="color:var(--text);">K-Means</b> partitionne les données en <em>k</em> groupes en
+    minimisant la distance intra-cluster. Les variables sont standardisées (StandardScaler)
+    avant le clustering pour éviter l'effet d'échelle. La méthode du coude permet de choisir
+    le meilleur <em>k</em>.
+    Implémenté avec
+    <code style="background:var(--bg);padding:.1rem .4rem;border-radius:4px;font-size:.82rem;">sklearn.cluster.KMeans</code>.
+  </p>
+</div>
+
+{% endif %}
+{% endblock %}

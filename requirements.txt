@@ -1,0 +1,11 @@
+flask
+flask-sqlalchemy
+flask-login
+werkzeug
+pandas
+numpy
+scikit-learn
+matplotlib
+seaborn
+openpyxl
+gunicorn

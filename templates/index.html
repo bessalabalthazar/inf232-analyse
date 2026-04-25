@@ -1,0 +1,84 @@
+{% extends "base.html" %}
+{% block title %}Accueil{% endblock %}
+{% block content %}
+
+<div style="margin-bottom:2rem;">
+  <h1 style="font-family:'Space Mono',monospace;font-size:1.6rem;margin-bottom:.4rem;">
+    Analyse des données étudiantes
+  </h1>
+  <p style="color:var(--muted);font-size:.95rem;">
+    Collecte, statistiques descriptives, régression, PCA, classification et clustering.
+  </p>
+</div>
+
+<!-- Stat rapide -->
+<div class="stats-grid" style="margin-bottom:2rem;">
+  <div class="stat-box">
+    <div class="val">{{ count }}</div>
+    <div class="lbl">Étudiants enregistrés</div>
+  </div>
+  <div class="stat-box" style="border-color:rgba(99,102,241,.4);">
+    <div class="val" style="color:var(--accent3);">7</div>
+    <div class="lbl">Modules d'analyse</div>
+  </div>
+  <div class="stat-box" style="border-color:rgba(16,185,129,.4);">
+    <div class="val" style="color:var(--accent3);">✔</div>
+    <div class="lbl">Déployable en ligne</div>
+  </div>
+</div>
+
+<!-- Formulaire de collecte -->
+<div class="card">
+  <h2>Ajouter un étudiant</h2>
+  <form action="/ajouter" method="POST">
+    <div class="form-grid">
+      <div>
+        <label>Nom (optionnel)</label>
+        <input type="text" name="nom" placeholder="ex. Jean Dupont">
+      </div>
+      <div>
+        <label>Âge *</label>
+        <input type="number" name="age" min="15" max="60" required placeholder="ex. 21">
+      </div>
+      <div>
+        <label>Sexe *</label>
+        <select name="sexe" required>
+          <option value="">-- Choisir --</option>
+          <option value="M">Masculin</option>
+          <option value="F">Féminin</option>
+        </select>
+      </div>
+      <div>
+        <label>Heures d'étude / semaine *</label>
+        <input type="number" name="heures_etude" step="0.5" min="0" max="100" required placeholder="ex. 15">
+      </div>
+      <div>
+        <label>Moyenne (sur 20) *</label>
+        <input type="number" name="moyenne" step="0.1" min="0" max="20" required placeholder="ex. 13.5">
+      </div>
+      <div>
+        <label>Dépenses mensuelles (FCFA) *</label>
+        <input type="number" name="depenses" min="0" required placeholder="ex. 45000">
+      </div>
+    </div>
+    <div style="margin-top:1.4rem;">
+      <button type="submit" class="btn btn-primary">Enregistrer →</button>
+    </div>
+  </form>
+</div>
+
+<!-- Liens rapides -->
+<div class="card">
+  <h2>Modules disponibles</h2>
+  <div style="display:flex;flex-wrap:wrap;gap:.8rem;margin-top:.5rem;">
+    <a href="/donnees"        class="btn btn-sm" style="background:var(--surface);border:1px solid var(--border);color:var(--text);">📋 Données brutes</a>
+    <a href="/dashboard"      class="btn btn-sm" style="background:var(--surface);border:1px solid var(--border);color:var(--text);">📊 Statistiques</a>
+    <a href="/regression"     class="btn btn-sm" style="background:var(--surface);border:1px solid var(--border);color:var(--text);">📈 Régression</a>
+    <a href="/pca"            class="btn btn-sm" style="background:var(--surface);border:1px solid var(--border);color:var(--text);">🔬 PCA</a>
+    <a href="/classification" class="btn btn-sm" style="background:var(--surface);border:1px solid var(--border);color:var(--text);">🏷️ Classification</a>
+    <a href="/clustering"     class="btn btn-sm" style="background:var(--surface);border:1px solid var(--border);color:var(--text);">🌐 Clustering</a>
+    <a href="/api/etudiants"  class="btn btn-sm" style="background:var(--surface);border:1px solid var(--border);color:var(--text);">⚡ API JSON</a>
+  </div>
+</div>
+
+{% endblock %}

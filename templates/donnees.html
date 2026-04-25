@@ -1,0 +1,92 @@
+{% extends "base.html" %}
+{% block title %}Données{% endblock %}
+{% block content %}
+
+<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1.5rem;flex-wrap:wrap;gap:.8rem;">
+  <h1 style="font-family:'Space Mono',monospace;font-size:1.4rem;">Données collectées</h1>
+  <div style="display:flex;gap:.7rem;flex-wrap:wrap;align-items:center;">
+    <span class="badge badge-indigo">{{ total }} enregistrements</span>
+    <a href="/export/excel" class="btn btn-sm"
+       style="background:rgba(16,185,129,.15);color:#34d399;border:1px solid rgba(16,185,129,.3);">
+      📥 Export Excel
+    </a>
+    <a href="/" class="btn btn-primary btn-sm">+ Ajouter</a>
+  </div>
+</div>
+
+{% if etudiants %}
+<div class="card">
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>#</th><th>Nom</th><th>Âge</th><th>Sexe</th>
+          <th>Heures/sem</th><th>Moyenne</th><th>Dépenses (FCFA)</th><th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for e in etudiants %}
+        <tr>
+          <td style="color:var(--muted);font-family:'Space Mono',monospace;font-size:.8rem;">{{ e.id }}</td>
+          <td>{{ e.nom or '—' }}</td>
+          <td>{{ e.age }}</td>
+          <td>
+            <span class="badge {% if e.sexe == 'F' %}badge-amber{% else %}badge-indigo{% endif %}">
+              {{ e.sexe }}
+            </span>
+          </td>
+          <td>{{ e.heures_etude }}</td>
+          <td>
+            <span style="font-family:'Space Mono',monospace;font-weight:700;
+              color:{% if e.moyenne >= 16 %}var(--accent3){% elif e.moyenne >= 12 %}var(--accent2){% elif e.moyenne >= 10 %}#fbbf24{% else %}var(--danger){% endif %}">
+              {{ e.moyenne }}
+            </span>
+          </td>
+          <td>{{ "{:,.0f}".format(e.depenses) }}</td>
+          <td style="display:flex;gap:.4rem;">
+            <a href="/modifier/{{ e.id }}" class="btn btn-sm"
+               style="background:rgba(99,102,241,.15);color:#a5b4fc;border:1px solid rgba(99,102,241,.3);">✏️</a>
+            <a href="/supprimer/{{ e.id }}" class="btn btn-danger"
+               onclick="return confirm('Supprimer cet enregistrement ?')">✕</a>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- Pagination -->
+{% if total_pages > 1 %}
+<div style="display:flex;justify-content:center;align-items:center;gap:.5rem;margin-top:1.2rem;flex-wrap:wrap;">
+  {% if page > 1 %}
+    <a href="?page={{ page - 1 }}" class="btn btn-sm"
+       style="background:var(--surface);border:1px solid var(--border);color:var(--text);">← Préc.</a>
+  {% endif %}
+
+  {% for p in range(1, total_pages + 1) %}
+    {% if p == page %}
+      <span class="btn btn-sm btn-primary" style="min-width:36px;text-align:center;">{{ p }}</span>
+    {% elif p == 1 or p == total_pages or (p >= page - 2 and p <= page + 2) %}
+      <a href="?page={{ p }}" class="btn btn-sm"
+         style="background:var(--surface);border:1px solid var(--border);color:var(--text);min-width:36px;text-align:center;">{{ p }}</a>
+    {% elif p == page - 3 or p == page + 3 %}
+      <span style="color:var(--muted);padding:0 .3rem;">…</span>
+    {% endif %}
+  {% endfor %}
+
+  {% if page < total_pages %}
+    <a href="?page={{ page + 1 }}" class="btn btn-sm"
+       style="background:var(--surface);border:1px solid var(--border);color:var(--text);">Suiv. →</a>
+  {% endif %}
+</div>
+<p style="text-align:center;color:var(--muted);font-size:.8rem;margin-top:.6rem;">
+  Page {{ page }} / {{ total_pages }}
+</p>
+{% endif %}
+
+{% else %}
+<div class="alert">Aucune donnée enregistrée. <a href="/" style="color:var(--accent);">Ajouter un étudiant</a>.</div>
+{% endif %}
+
+{% endblock %}

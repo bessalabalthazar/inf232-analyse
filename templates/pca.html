@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+{% block title %}PCA{% endblock %}
+{% block content %}
+
+<h1 style="font-family:'Space Mono',monospace;font-size:1.4rem;margin-bottom:1.5rem;">
+  Analyse en Composantes Principales (PCA)
+</h1>
+
+{% if erreur %}
+  <div class="alert">{{ erreur }}</div>
+{% else %}
+
+<!-- Variance expliquée -->
+<div class="card">
+  <h2>Variance expliquée par composante</h2>
+  <div class="table-wrap" style="margin-bottom:1rem;">
+    <table>
+      <thead>
+        <tr>
+          <th>Composante</th>
+          {% for c in comps %}<th>{{ c }}</th>{% endfor %}
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td style="color:var(--muted);font-size:.8rem;">Variance (%)</td>
+          {% for v in variance %}<td>{{ v }}</td>{% endfor %}
+        </tr>
+        <tr>
+          <td style="color:var(--muted);font-size:.8rem;">Cumul (%)</td>
+          {% for c in cumul %}<td><b>{{ c }}</b></td>{% endfor %}
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- Graphiques -->
+<div class="graphs-grid">
+  <div class="graph-box">
+    <p>scree_plot.png</p>
+    <img src="data:image/png;base64,{{ scree_b64 }}" alt="Scree plot">
+  </div>
+  <div class="graph-box">
+    <p>projection_pc1_pc2.png</p>
+    <img src="data:image/png;base64,{{ proj_b64 }}" alt="Projection PCA">
+  </div>
+</div>
+
+<!-- Loadings -->
+<div class="card" style="margin-top:1.5rem;">
+  <h2>Loadings (contributions des variables)</h2>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Variable</th>
+          {% for c in comps %}<th>{{ c }}</th>{% endfor %}
+        </tr>
+      </thead>
+      <tbody>
+        {% for feat in ['age','heures_etude','moyenne','depenses'] %}
+        <tr>
+          <td style="font-family:'Space Mono',monospace;font-size:.82rem;color:var(--muted);">{{ feat }}</td>
+          {% for c in comps %}
+            <td>{{ loadings[c][feat] }}</td>
+          {% endfor %}
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+
+{% endif %}
+{% endblock %}

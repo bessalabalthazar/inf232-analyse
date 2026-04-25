@@ -1,0 +1,121 @@
+{% extends "base.html" %}
+{% block title %}Mon Profil{% endblock %}
+{% block content %}
+
+<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1.5rem;flex-wrap:wrap;gap:.8rem;">
+  <h1 style="font-family:'Space Mono',monospace;font-size:1.4rem;">Mon Profil</h1>
+  <a href="/deconnexion" class="btn btn-sm" style="background:rgba(239,68,68,.15);color:#fca5a5;border:1px solid rgba(239,68,68,.3);">
+    ⏻ Déconnexion
+  </a>
+</div>
+
+{% with messages = get_flashed_messages(with_categories=true) %}
+  {% for cat, msg in messages %}
+    <div class="alert" style="margin-bottom:1rem;
+      {% if cat=='success' %}background:rgba(16,185,129,.12);border-color:rgba(16,185,129,.3);color:#34d399;
+      {% elif cat=='info' %}background:rgba(99,102,241,.12);border-color:rgba(99,102,241,.3);color:#a5b4fc;
+      {% endif %}">{{ msg }}</div>
+  {% endfor %}
+{% endwith %}
+
+<!-- Carte identité -->
+<div class="card">
+  <div style="display:flex;align-items:center;gap:1.5rem;flex-wrap:wrap;">
+    <div style="width:72px;height:72px;border-radius:50%;background:linear-gradient(135deg,#6366f1,#f59e0b);
+                display:flex;align-items:center;justify-content:center;
+                font-family:'Space Mono',monospace;font-size:1.6rem;font-weight:700;color:white;flex-shrink:0;">
+      {{ current_user.prenom[0] }}{{ current_user.nom[0] }}
+    </div>
+    <div>
+      <div style="font-size:1.3rem;font-weight:700;">{{ current_user.prenom }} {{ current_user.nom }}</div>
+      <div style="color:var(--muted);font-size:.88rem;margin-top:.2rem;">{{ current_user.email }}</div>
+      <div style="display:flex;gap:.5rem;margin-top:.5rem;flex-wrap:wrap;">
+        {% if current_user.filiere %}
+          <span class="badge badge-indigo">{{ current_user.filiere }}</span>
+        {% endif %}
+        {% if current_user.niveau %}
+          <span class="badge badge-amber">{{ current_user.niveau }}</span>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Stats rapides -->
+<div class="stats-grid" style="margin-bottom:1.5rem;">
+  <div class="stat-box">
+    <div class="val">{{ total_etudiants }}</div>
+    <div class="lbl">Étudiants dans la BD</div>
+  </div>
+  <div class="stat-box">
+    <div class="val">{{ total_users }}</div>
+    <div class="lbl">Utilisateurs inscrits</div>
+  </div>
+  <div class="stat-box">
+    <div class="val" style="font-size:1rem;color:var(--accent3);">✔</div>
+    <div class="lbl">Compte actif</div>
+  </div>
+</div>
+
+<!-- Modifier le profil -->
+<div class="card">
+  <h2>Modifier mes informations</h2>
+  <form method="POST">
+    <input type="hidden" name="action" value="update">
+    <div class="form-grid">
+      <div>
+        <label>Nom</label>
+        <input type="text" name="nom" value="{{ current_user.nom }}">
+      </div>
+      <div>
+        <label>Prénom</label>
+        <input type="text" name="prenom" value="{{ current_user.prenom }}">
+      </div>
+      <div>
+        <label>Filière</label>
+        <input type="text" name="filiere" value="{{ current_user.filiere or '' }}" placeholder="ex. Informatique">
+      </div>
+      <div>
+        <label>Niveau</label>
+        <select name="niveau">
+          <option value="">-- Choisir --</option>
+          {% for niv in ['Licence 1','Licence 2','Licence 3','Master 1','Master 2','Doctorat'] %}
+            <option value="{{ niv }}" {% if current_user.niveau == niv %}selected{% endif %}>{{ niv }}</option>
+          {% endfor %}
+        </select>
+      </div>
+    </div>
+    <div style="margin-top:1.2rem;">
+      <button type="submit" class="btn btn-primary">Enregistrer les modifications</button>
+    </div>
+  </form>
+</div>
+
+<!-- Changer le mot de passe -->
+<div class="card">
+  <h2>Changer le mot de passe</h2>
+  <form method="POST">
+    <input type="hidden" name="action" value="password">
+    <div class="form-grid">
+      <div>
+        <label>Ancien mot de passe</label>
+        <input type="password" name="old_password" required placeholder="••••••••">
+      </div>
+      <div>
+        <label>Nouveau mot de passe</label>
+        <input type="password" name="new_password" required placeholder="••••••••">
+      </div>
+      <div>
+        <label>Confirmer le nouveau</label>
+        <input type="password" name="new_password2" required placeholder="••••••••">
+      </div>
+    </div>
+    <div style="margin-top:1.2rem;">
+      <button type="submit" class="btn btn-sm" style="background:var(--surface);border:1px solid var(--border);color:var(--text);">
+        Changer le mot de passe
+      </button>
+    </div>
+  </form>
+</div>
+
+{% endblock %}

@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>INF232 – {% block title %}Accueil{% endblock %}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=DM+Sans:wght@300;400;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg:      #0f172a;
+      --surface: #1e293b;
+      --border:  #334155;
+      --accent:  #6366f1;
+      --accent2: #f59e0b;
+      --accent3: #10b981;
+      --text:    #e2e8f0;
+      --muted:   #94a3b8;
+      --danger:  #ef4444;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: var(--bg); color: var(--text); font-family: 'DM Sans', sans-serif;
+           min-height: 100vh; display: flex; flex-direction: column; }
+
+    /* ── Nav ── */
+    nav { background: var(--surface); border-bottom: 1px solid var(--border);
+          padding: 0 2rem; display: flex; align-items: center; gap: 0; flex-wrap: wrap; }
+    .nav-brand { font-family: 'Space Mono', monospace; font-size: 1rem;
+                 color: var(--accent); padding: 1.1rem 1.5rem 1.1rem 0;
+                 border-right: 1px solid var(--border); margin-right: 1rem; white-space: nowrap; }
+    .nav-links { display: flex; flex-wrap: wrap; }
+    .nav-links a { color: var(--muted); text-decoration: none; padding: .9rem 1rem;
+                   font-size: .85rem; font-weight: 600; transition: color .2s;
+                   border-bottom: 2px solid transparent; }
+    .nav-links a:hover, .nav-links a.active { color: var(--text); border-bottom-color: var(--accent); }
+
+    /* ── Main ── */
+    main { flex: 1; padding: 2.5rem 2rem; max-width: 1100px; margin: 0 auto; width: 100%; }
+
+    /* ── Cards ── */
+    .card { background: var(--surface); border: 1px solid var(--border);
+            border-radius: 12px; padding: 1.8rem; margin-bottom: 1.5rem; }
+    .card h2 { font-family: 'Space Mono', monospace; font-size: 1.05rem;
+               color: var(--accent); margin-bottom: 1.2rem; }
+    .card h3 { font-size: .9rem; color: var(--muted); font-weight: 600;
+               margin: 1rem 0 .6rem; text-transform: uppercase; letter-spacing: .06em; }
+
+    /* ── Forms ── */
+    .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 1rem; }
+    label { display: block; font-size: .78rem; color: var(--muted); font-weight: 600;
+            margin-bottom: .35rem; text-transform: uppercase; letter-spacing: .05em; }
+    input, select { width: 100%; background: var(--bg); border: 1px solid var(--border);
+                    border-radius: 8px; color: var(--text); padding: .6rem .9rem;
+                    font-size: .9rem; font-family: inherit; transition: border-color .2s; }
+    input:focus, select:focus { outline: none; border-color: var(--accent); }
+
+    /* ── Buttons ── */
+    .btn { display: inline-block; padding: .65rem 1.4rem; border-radius: 8px; border: none;
+           font-size: .88rem; font-weight: 600; cursor: pointer; text-decoration: none;
+           transition: opacity .2s, transform .1s; font-family: inherit; }
+    .btn:hover { opacity: .82; transform: translateY(-1px); }
+    .btn-primary { background: var(--accent); color: white; }
+    .btn-danger  { background: var(--danger); color: white; padding: .4rem .85rem; font-size: .8rem; }
+    .btn-sm      { padding: .4rem .9rem; font-size: .82rem; }
+
+    /* ── Stats ── */
+    .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 1rem; }
+    .stat-box { background: var(--bg); border: 1px solid var(--border); border-radius: 10px;
+                padding: 1.2rem; text-align: center; }
+    .stat-box .val { font-family: 'Space Mono', monospace; font-size: 1.8rem; color: var(--accent2); }
+    .stat-box .lbl { font-size: .73rem; color: var(--muted); margin-top: .3rem;
+                     text-transform: uppercase; letter-spacing: .06em; }
+
+    /* ── Table ── */
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: .88rem; }
+    th { background: var(--bg); color: var(--muted); font-size: .73rem; text-transform: uppercase;
+         letter-spacing: .07em; padding: .7rem 1rem; text-align: left; border-bottom: 1px solid var(--border); }
+    td { padding: .7rem 1rem; border-bottom: 1px solid var(--border); }
+    tr:hover td { background: rgba(99,102,241,.05); }
+
+    /* ── Graphs ── */
+    .graphs-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.2rem; }
+    .graph-box { background: var(--bg); border: 1px solid var(--border); border-radius: 10px; overflow: hidden; }
+    .graph-box p { padding: .5rem 1rem; font-size: .75rem; color: var(--muted);
+                   font-family: 'Space Mono', monospace; border-bottom: 1px solid var(--border); }
+    .graph-box img { width: 100%; display: block; }
+
+    /* ── Alert ── */
+    .alert { background: rgba(239,68,68,.12); border: 1px solid rgba(239,68,68,.35);
+             border-radius: 8px; padding: 1rem 1.2rem; color: #fca5a5; font-size: .9rem; }
+
+    /* ── Badge ── */
+    .badge { display: inline-block; padding: .2rem .6rem; border-radius: 99px;
+             font-size: .73rem; font-weight: 700; font-family: 'Space Mono', monospace; }
+    .badge-green  { background: rgba(16,185,129,.15); color: #34d399; }
+    .badge-amber  { background: rgba(245,158,11,.15); color: #fbbf24; }
+    .badge-indigo { background: rgba(99,102,241,.15); color: #a5b4fc; }
+
+    /* ── Footer ── */
+    footer { border-top: 1px solid var(--border); background: var(--surface); }
+    .footer-inner { max-width: 1100px; margin: 0 auto; padding: 1.6rem 2rem;
+                    display: flex; justify-content: space-between; align-items: center;
+                    flex-wrap: wrap; gap: 1rem; }
+    .footer-copy { font-family: 'Space Mono', monospace; font-size: .75rem; color: var(--muted); }
+    .footer-links { display: flex; gap: 1rem; flex-wrap: wrap; }
+    .footer-links a { display: inline-flex; align-items: center; gap: .4rem;
+                      font-size: .8rem; font-weight: 600; text-decoration: none;
+                      padding: .35rem .8rem; border-radius: 8px; transition: opacity .2s; }
+    .footer-links a:hover { opacity: .75; }
+    .footer-links .lnk-wa { background: rgba(37,211,102,.15); color: #25d366; border: 1px solid rgba(37,211,102,.25); }
+    .footer-links .lnk-fb { background: rgba(24,119,242,.15); color: #4f96f6; border: 1px solid rgba(24,119,242,.25); }
+    .footer-links .lnk-tt { background: rgba(255,255,255,.06); color: #e2e8f0; border: 1px solid var(--border); }
+  </style>
+</head>
+<body>
+<nav>
+  <div class="nav-brand">INF232</div>
+  <div class="nav-links">
+    <a href="/"               {% if request.endpoint=='index'         %}class="active"{% endif %}>Accueil</a>
+    <a href="/donnees"        {% if request.endpoint=='donnees'        %}class="active"{% endif %}>Données</a>
+    <a href="/dashboard"      {% if request.endpoint=='dashboard'      %}class="active"{% endif %}>Statistiques</a>
+    <a href="/regression"     {% if request.endpoint=='regression'     %}class="active"{% endif %}>Régression</a>
+    <a href="/pca"            {% if request.endpoint=='pca_view'       %}class="active"{% endif %}>PCA</a>
+    <a href="/classification" {% if request.endpoint=='classification' %}class="active"{% endif %}>Classification</a>
+    <a href="/clustering"     {% if request.endpoint=='clustering'     %}class="active"{% endif %}>Clustering</a>
+  </div>
+  {% if current_user.is_authenticated %}
+  <div style="margin-left:auto;display:flex;align-items:center;gap:.6rem;padding:.6rem 0 .6rem 1rem;border-left:1px solid var(--border);">
+    <a href="/profil" style="display:flex;align-items:center;gap:.5rem;text-decoration:none;
+       background:rgba(99,102,241,.12);border:1px solid rgba(99,102,241,.25);
+       border-radius:8px;padding:.35rem .85rem;color:var(--text);font-size:.82rem;font-weight:600;">
+      <span style="width:22px;height:22px;border-radius:50%;background:linear-gradient(135deg,#6366f1,#f59e0b);
+                   display:inline-flex;align-items:center;justify-content:center;
+                   font-family:'Space Mono',monospace;font-size:.58rem;font-weight:700;color:white;flex-shrink:0;">
+        {{ current_user.prenom[0] }}{{ current_user.nom[0] }}
+      </span>
+      {{ current_user.prenom }}
+    </a>
+    <a href="/deconnexion" title="Déconnexion"
+       style="color:var(--muted);text-decoration:none;font-size:.85rem;padding:.35rem .6rem;
+              border-radius:6px;border:1px solid var(--border);line-height:1;transition:color .2s;"
+       onmouseover="this.style.color='#fca5a5'" onmouseout="this.style.color='var(--muted)'">⏻</a>
+  </div>
+  {% else %}
+  <div style="margin-left:auto;display:flex;align-items:center;gap:.5rem;padding-left:1rem;">
+    <a href="/connexion" class="btn btn-sm" style="background:var(--surface);border:1px solid var(--border);color:var(--text);">Connexion</a>
+    <a href="/inscription" class="btn btn-primary btn-sm">S'inscrire</a>
+  </div>
+  {% endif %}
+</nav>
+
+<main>
+  {% block content %}{% endblock %}
+</main>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-copy">
+      &copy; 2026 Mbessa Letono Norline &nbsp;·&nbsp; INF232 – Analyse de Données<br>
+      <a href="mailto:mbessanorline@gmail.com" style="color:var(--accent);text-decoration:none;font-size:.72rem;">
+        mbessanorline@gmail.com
+      </a>
+    </div>
+    <div class="footer-links">
+      <a class="lnk-wa" href="https://wa.me/237679393401" target="_blank" rel="noopener">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        WhatsApp
+      </a>
+      <a class="lnk-fb" href="https://www.facebook.com/share/1SENxWGrjU/?mibextid=wwXIfr" target="_blank" rel="noopener">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+        Facebook
+      </a>
+      <a class="lnk-tt" href="https://www.tiktok.com/@norlinembessa27" target="_blank" rel="noopener">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1V9.01a6.33 6.33 0 00-.79-.05 6.34 6.34 0 00-6.34 6.34 6.34 6.34 0 006.34 6.34 6.34 6.34 0 006.33-6.34V8.69a8.17 8.17 0 004.77 1.52V6.76a4.84 4.84 0 01-1-.07z"/></svg>
+        TikTok
+      </a>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

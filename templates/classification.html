@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+{% block title %}Classification{% endblock %}
+{% block content %}
+
+<h1 style="font-family:'Space Mono',monospace;font-size:1.4rem;margin-bottom:1.5rem;">
+  Classification supervisée — K-Nearest Neighbors
+</h1>
+
+{% if erreur %}
+  <div class="alert">{{ erreur }}</div>
+{% else %}
+
+<div class="card">
+  <h2>Résultats KNN</h2>
+
+  <div class="stats-grid" style="margin-bottom:1.2rem;">
+    <div class="stat-box">
+      <div class="val">{{ n_total }}</div>
+      <div class="lbl">Total données</div>
+    </div>
+    <div class="stat-box">
+      <div class="val">{{ n_train }}</div>
+      <div class="lbl">Train (70%)</div>
+    </div>
+    <div class="stat-box">
+      <div class="val">{{ n_test }}</div>
+      <div class="lbl">Test (30%)</div>
+    </div>
+    <div class="stat-box">
+      <div class="val" style="color:{% if acc and acc >= 70 %}var(--accent3){% else %}var(--accent2){% endif %}">
+        {% if acc %}{{ acc }}%{% else %}N/A{% endif %}
+      </div>
+      <div class="lbl">Accuracy</div>
+    </div>
+  </div>
+
+  <div style="background:var(--bg);border:1px solid var(--border);border-radius:8px;
+              padding:1rem 1.2rem;margin-bottom:1rem;font-size:.88rem;color:var(--muted);">
+    <b style="color:var(--text);">Règle de classification :</b><br><br>
+    &lt; 10 → <span class="badge badge-indigo">Faible</span> &nbsp;
+    10–11 → <span class="badge badge-amber">Passable</span> &nbsp;
+    12–13 → <span class="badge badge-amber">Assez Bien</span> &nbsp;
+    14–15 → <span class="badge badge-green">Bien</span> &nbsp;
+    16–17 → <span class="badge badge-green">Très Bien</span> &nbsp;
+    ≥ 18 → <span class="badge badge-green">Excellent</span>
+  </div>
+
+  <div class="graph-box">
+    <p>distribution_niveaux.png</p>
+    <img src="data:image/png;base64,{{ cls_b64 }}" alt="Classification">
+  </div>
+</div>
+
+<div class="card">
+  <h2>Comment ça marche</h2>
+  <p style="color:var(--muted);font-size:.9rem;line-height:1.7;">
+    Le modèle <b style="color:var(--text);">K-Nearest Neighbors</b> classe chaque étudiant
+    en cherchant ses <em>k</em> voisins les plus proches dans l'espace
+    (heures d'étude, dépenses). La classe majoritaire parmi ces voisins
+    devient la prédiction. Implémenté avec
+    <code style="background:var(--bg);padding:.1rem .4rem;border-radius:4px;font-size:.82rem;">sklearn.neighbors.KNeighborsClassifier</code>.
+  </p>
+</div>
+
+{% endif %}
+{% endblock %}

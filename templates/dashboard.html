@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+{% block title %}Statistiques{% endblock %}
+{% block content %}
+
+<h1 style="font-family:'Space Mono',monospace;font-size:1.4rem;margin-bottom:1.5rem;">
+  Statistiques descriptives
+</h1>
+
+{% if erreur %}
+  <div class="alert">{{ erreur }}</div>
+{% else %}
+
+<!-- KPIs -->
+<div class="stats-grid" style="margin-bottom:1.5rem;">
+  <div class="stat-box">
+    <div class="val">{{ stats.n }}</div>
+    <div class="lbl">Étudiants</div>
+  </div>
+  <div class="stat-box">
+    <div class="val">{{ stats.moy_moyenne }}</div>
+    <div class="lbl">Moyenne générale</div>
+  </div>
+  <div class="stat-box">
+    <div class="val">{{ stats.moy_heures }}h</div>
+    <div class="lbl">Heures étude moy.</div>
+  </div>
+  <div class="stat-box">
+    <div class="val">{{ stats.moy_age }}</div>
+    <div class="lbl">Âge moyen</div>
+  </div>
+  <div class="stat-box">
+    <div class="val" style="font-size:1.1rem;">{{ "{:,.0f}".format(stats.moy_depenses) }}</div>
+    <div class="lbl">Dépenses moy. (FCFA)</div>
+  </div>
+</div>
+
+<!-- Tableau describe() -->
+<div class="card">
+  <h2>Tableau récapitulatif (describe)</h2>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Stat</th>
+          {% for col in desc %}
+            <th>{{ col }}</th>
+          {% endfor %}
+        </tr>
+      </thead>
+      <tbody>
+        {% for stat in ['count','mean','std','min','25%','50%','75%','max'] %}
+        <tr>
+          <td style="font-family:'Space Mono',monospace;font-size:.8rem;color:var(--muted);">{{ stat }}</td>
+          {% for col in desc %}
+            <td>{{ desc[col][stat] }}</td>
+          {% endfor %}
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- Graphiques -->
+<div class="graphs-grid">
+  <div class="graph-box">
+    <p>distribution_moyennes.png</p>
+    <img src="data:image/png;base64,{{ hist_b64 }}" alt="Histogramme">
+  </div>
+  <div class="graph-box">
+    <p>heures_vs_moyenne.png</p>
+    <img src="data:image/png;base64,{{ scatter_b64 }}" alt="Scatter">
+  </div>
+  <div class="graph-box">
+    <p>boxplot_par_sexe.png</p>
+    <img src="data:image/png;base64,{{ box_b64 }}" alt="Boxplot">
+  </div>
+</div>
+
+{% endif %}
+{% endblock %}
